@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>취업 스펙 인식 설문조사</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --navy:   #0d1117;
+  --navy2:  #161b27;
+  --navy3:  #1e2536;
+  --navy4:  #28334d;
+  --accent:  #6c8ef5;
+  --accent2: #4ecdc4;
+  --accent3: #f07070;
+  --accent4: #f5c842;
+  --accent5: #7dd3b0;
+  --text:  #dde4f0;
+  --text2: #8494b0;
+  --text3: #495a78;
+  --border:  rgba(255,255,255,0.07);
+  --border2: rgba(108,142,245,0.28);
+  --card:  rgba(255,255,255,0.03);
+  --card2: rgba(255,255,255,0.06);
+  --serif: 'DM Serif Display', Georgia, 'Batang', serif;
+  --mono:  'DM Mono', 'Consolas', 'Courier New', monospace;
+  --sans:  'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--navy);color:var(--text);min-height:100vh;overflow-x:hidden}
+::selection{background:rgba(108,142,245,0.3);color:white}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--navy2)}
+::-webkit-scrollbar-thumb{background:var(--navy4);border-radius:2px}
+
+/* ── Layout ── */
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+.screen{display:none;animation:fadeUp 0.4s ease both}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Header ── */
+.site-header{border-bottom:1px solid var(--border);padding:20px 0;position:sticky;top:0;background:rgba(13,17,23,0.96);backdrop-filter:blur(12px);z-index:100}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:0.1em}
+.logo span{color:var(--text2)}
+.header-right{display:flex;align-items:center;gap:12px}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:4px;font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer;transition:all 0.15s;border:none;text-decoration:none}
+.btn-primary{background:var(--accent);color:white;font-weight:700}
+.btn-primary:hover{background:#8aa4f8;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border2)}
+.btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
+.btn-sm{padding:6px 14px;font-size:12px}
+.btn-danger{background:transparent;color:var(--accent3);border:1px solid rgba(255,107,107,0.3)}
+.btn-danger:hover{background:rgba(255,107,107,0.1)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border2)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── Tags ── */
+.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:2px;font-family:var(--mono);font-size:11px;letter-spacing:0.05em;font-weight:500}
+.tag-a{background:rgba(108,142,245,0.13);color:var(--accent)}
+.tag-b{background:rgba(78,205,196,0.13);color:var(--accent2)}
+.tag-c{background:rgba(245,200,66,0.13);color:var(--accent4)}
+.tag-d{background:rgba(240,112,112,0.13);color:var(--accent3)}
+
+/* ══════════ HOME ══════════ */
+#home{padding:80px 0}
+.hero{text-align:center;margin-bottom:64px}
+.hero-eyebrow{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:0.15em;margin-bottom:24px}
+.hero h1{font-family:'DM Serif Display', Georgia, 'Batang', serif;font-size:clamp(36px,5vw,58px);line-height:1.1;margin-bottom:20px;color:white}
+.hero h1 em{font-style:italic;color:var(--accent)}.hero p{font-size:16px;color:var(--text2);line-height:1.8;max-width:540px;margin:0 auto 36px}
+.hero-stats{display:flex;justify-content:center;gap:40px;margin-bottom:48px}
+.hero-stat{text-align:center}
+.hero-stat-val{font-family:var(--mono);font-size:28px;font-weight:500;color:var(--accent)}
+.hero-stat-lbl{font-size:12px;color:var(--text3);margin-top:4px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;max-width:700px;margin:0 auto 48px}
+.cat-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px;transition:all 0.2s;cursor:default}
+.cat-card:hover{border-color:var(--border2);background:var(--card2);transform:translateY(-2px)}
+.cat-icon{font-size:20px;margin-bottom:8px}
+.cat-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px}
+.cat-count{font-family:var(--mono);font-size:11px;color:var(--text3)}
+
+/* Admin entry */
+.admin-row{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:32px}
+.admin-row label{font-size:12px;color:var(--text3)}
+.admin-input{background:var(--navy3);border:1px solid var(--border);border-radius:4px;padding:8px 12px;color:var(--text);font-size:13px;font-family:var(--mono);width:160px;outline:none;transition:border 0.15s}
+.admin-input:focus{border-color:var(--accent);background:var(--navy4)}
+.err-flash{font-size:12px;color:var(--accent3);font-family:var(--mono)}
+
+/* ══════════ SURVEY ══════════ */
+#survey{padding:40px 0}
+.survey-header{margin-bottom:32px}
+.survey-meta{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.survey-title{font-family:var(--serif);font-size:28px;color:white}
+.progress-wrap{margin-bottom:8px}
+.progress-track{height:2px;background:var(--navy4);border-radius:1px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);border-radius:1px;transition:width 0.4s cubic-bezier(.4,0,.2,1)}
+.progress-meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--text3);margin-top:6px}
+
+/* Section header */
+.section-divider{border:none;border-top:1px solid var(--border);margin:32px 0 24px}
+.section-label{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:0.1em;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* Question cards */
+.q-group{display:grid;gap:16px}
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px 24px;transition:border-color 0.2s}
+.q-card.answered{border-color:rgba(108,142,245,0.22)}
+.q-num{font-family:var(--mono);font-size:11px;color:var(--text3);margin-bottom:6px}
+.q-text{font-size:15px;font-weight:500;line-height:1.6;margin-bottom:16px;color:var(--text)}
+
+/* Single choice */
+.opts{display:grid;gap:6px}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:4px;border:1px solid var(--border);cursor:pointer;transition:all 0.12s;font-size:14px;color:var(--text2)}
+.opt:hover{border-color:var(--border2);color:var(--text);background:rgba(108,142,245,0.05)}
+.opt.sel{border-color:var(--accent);background:rgba(108,142,245,0.12);color:var(--accent)}
+.opt-dot{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;flex-shrink:0;position:relative;transition:all 0.12s}
+.opt.sel .opt-dot::after{content:'';position:absolute;inset:2px;border-radius:50%;background:var(--accent)}
+
+/* Scale */
+.scale-wrap{display:flex;flex-direction:column;gap:6px}
+.scale-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);font-family:var(--mono)}
+.scale-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale-btn{padding:10px 4px;border-radius:4px;border:1px solid var(--border);background:transparent;color:var(--text2);font-family:var(--mono);font-size:14px;cursor:pointer;text-align:center;transition:all 0.12s}
+.scale-btn:hover{border-color:var(--border2);color:var(--text)}
+.scale-btn.sel{border-color:var(--accent);background:rgba(108,142,245,0.14);color:var(--accent);font-weight:500}
+
+/* Multi select */
+.multi-opts{display:flex;flex-wrap:wrap;gap:8px}
+.multi-opt{padding:7px 14px;border-radius:3px;border:1px solid var(--border);cursor:pointer;font-size:13px;color:var(--text2);transition:all 0.12s;font-family:var(--mono)}
+.multi-opt:hover{border-color:var(--border2);color:var(--text)}
+.multi-opt.sel{border-color:var(--accent);background:rgba(108,142,245,0.12);color:var(--accent)}
+
+/* Textarea */
+.survey-textarea{width:100%;padding:12px 14px;background:var(--navy3);border:1px solid var(--border);border-radius:4px;color:var(--text);font-size:14px;font-family:var(--sans);resize:vertical;min-height:88px;outline:none;transition:border 0.15s}
+.survey-textarea:focus{border-color:var(--accent);background:var(--navy4)}
+/* Nav */
+.survey-nav{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border)}
+.page-info{font-family:var(--mono);font-size:12px;color:var(--text3)}
+
+/* ══════════ ANALYZING ══════════ */
+#analyzing{padding:80px 0;text-align:center}
+.loader-title{font-family:var(--serif);font-size:32px;color:white;margin-bottom:16px}
+.loader-sub{font-size:14px;color:var(--text2);margin-bottom:48px}
+.loader-bars{display:flex;justify-content:center;align-items:flex-end;gap:5px;height:48px;margin-bottom:32px}
+.bar-anim{width:6px;border-radius:3px;background:var(--accent);animation:barAnim 1s ease-in-out infinite}
+.bar-anim:nth-child(1){animation-delay:0s;height:16px}
+.bar-anim:nth-child(2){animation-delay:0.1s;height:28px}
+.bar-anim:nth-child(3){animation-delay:0.2s;height:40px}
+.bar-anim:nth-child(4){animation-delay:0.3s;height:32px}
+.bar-anim:nth-child(5){animation-delay:0.4s;height:48px}
+.bar-anim:nth-child(6){animation-delay:0.3s;height:36px}
+.bar-anim:nth-child(7){animation-delay:0.2s;height:24px}
+@keyframes barAnim{0%,100%{opacity:0.3;transform:scaleY(0.5)}50%{opacity:1;transform:scaleY(1)}}
+.loader-msg{font-family:var(--mono);font-size:13px;color:var(--accent)}
+
+/* ══════════ RESULT ══════════ */
+#result{padding:40px 0}
+.result-header{margin-bottom:40px}
+.result-eyebrow{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:0.1em;margin-bottom:12px}
+.result-title{font-family:var(--serif);font-size:36px;color:white;line-height:1.1;margin-bottom:12px}
+.result-sub{font-size:14px;color:var(--text2);line-height:1.7}
+
+/* KPI row */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:32px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:20px;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent)}
+.kpi-val{font-family:var(--mono);font-size:28px;font-weight:500;color:white;line-height:1}
+.kpi-unit{font-size:14px;color:var(--text2);margin-left:2px}
+.kpi-lbl{font-size:12px;color:var(--text3);margin-top:6px}
+.kpi-delta{font-family:var(--mono);font-size:11px;margin-top:4px}
+.kpi-delta.pos{color:var(--accent)}
+.kpi-delta.neg{color:var(--accent3)}
+
+/* Chart cards */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.chart-grid.full{grid-template-columns:1fr}
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px}
+.chart-card-title{font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:0.08em;margin-bottom:4px}
+.chart-card-main{font-size:15px;font-weight:500;color:var(--text);margin-bottom:16px}
+.chart-canvas-wrap{position:relative}
+
+/* Horizontal bar */
+.hbar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.hbar-lbl{font-size:12px;color:var(--text2);width:80px;flex-shrink:0;text-align:right;line-height:1.3}
+.hbar-track{flex:1;height:20px;background:var(--navy4);border-radius:2px;overflow:hidden;position:relative}
+.hbar-fill{height:100%;border-radius:2px;transition:width 0.8s cubic-bezier(.4,0,.2,1);position:relative}
+.hbar-val{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:11px;font-weight:500}
+
+/* Insights */
+.insights-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.insight-card{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:16px}
+.insight-num{font-family:var(--mono);font-size:10px;color:var(--accent);margin-bottom:6px}
+.insight-text{font-size:13px;color:var(--text2);line-height:1.7}
+
+/* Response table */
+.resp-table{width:100%;border-collapse:collapse;font-size:13px}
+.resp-table th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--text3);font-weight:400;letter-spacing:0.05em}
+.resp-table td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top}
+.resp-table td:first-child{color:var(--text3);font-family:var(--mono);font-size:11px;white-space:nowrap}
+.resp-table td:nth-child(2){color:var(--text)}
+.resp-table td:last-child{color:var(--accent);font-family:var(--mono);font-size:12px}
+.resp-table tr:hover td{background:var(--card2)}
+
+/* Gap matrix */
+.gap-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.gap-spec{font-size:12px;color:var(--text2);width:80px;flex-shrink:0;text-align:right}
+.gap-bars{flex:1;display:flex;flex-direction:column;gap:4px}
+.gap-bar-imp{height:8px;border-radius:1px;background:var(--accent);transition:width 0.8s}
+.gap-bar-eff{height:8px;border-radius:1px;background:var(--accent2);opacity:0.8;transition:width 0.8s}
+.gap-num{font-family:var(--mono);font-size:11px;width:36px;text-align:right}
+.gap-num.pos{color:var(--accent3)}
+.gap-num.neg{color:var(--accent5)}
+
+/* Legend */
+.legend{display:flex;gap:16px;margin-bottom:12px}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text3)}
+.legend-dot{width:10px;height:10px;border-radius:1px}
+
+/* ══════════ ADMIN ══════════ */
+#admin{padding:40px 0}
+.admin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+.admin-title{font-family:var(--serif);font-size:28px;color:white}
+/* admin badge fix */
+.admin-badge{font-family:var(--mono);font-size:11px;background:rgba(108,142,245,0.13);color:var(--accent);border:1px solid var(--border2);padding:4px 10px;border-radius:2px}
+.session-list{display:grid;gap:10px;margin-bottom:16px}
+.session-row{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:border-color 0.15s}
+.session-row:hover{border-color:var(--border2)}
+.session-id{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.session-field{font-size:13px;color:var(--text)}
+.session-time{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.agg-box{background:var(--navy3);border:1px solid var(--border);border-radius:6px;padding:16px;margin-top:12px;font-size:13px;color:var(--text2);line-height:1.8;white-space:pre-line;font-family:var(--mono)}
+.empty-state{text-align:center;padding:48px;color:var(--text3);font-size:14px}
+
+/* ══ Consent box ══ */
+.consent-box{background:var(--navy2);border:1px solid var(--border2);border-radius:10px;padding:28px 32px;max-width:680px;margin:0 auto 28px;text-align:left}
+.consent-greeting{display:flex;gap:16px;align-items:flex-start;margin-bottom:20px}
+.consent-greeting-icon{font-size:26px;flex-shrink:0;margin-top:2px}
+.consent-greeting-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px}
+.consent-greeting-body{font-size:14px;color:var(--text2);line-height:1.85}
+.consent-divider{border:none;border-top:1px solid var(--border);margin:18px 0}
+.consent-items{display:grid;gap:10px;margin-bottom:20px}
+.consent-item-row{display:flex;gap:10px;font-size:13px;color:var(--text2);line-height:1.6;align-items:flex-start}
+.consent-bullet{font-size:14px;flex-shrink:0;margin-top:1px}
+.consent-check-row{display:flex;align-items:center;gap:10px;cursor:pointer;padding:14px 16px;border-radius:6px;border:1px solid var(--border);background:var(--navy3);transition:border-color 0.2s,background 0.2s;user-select:none}
+.consent-check-row:hover{border-color:var(--border2);background:var(--navy4)}
+.consent-check-row.checked{border-color:var(--accent);background:rgba(108,142,245,0.08)}
+.custom-checkbox{width:20px;height:20px;border-radius:4px;border:1.5px solid var(--text3);background:var(--navy3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.consent-check-row.checked .custom-checkbox{background:var(--accent);border-color:var(--accent)}
+.consent-check-text{font-size:14px;color:var(--text2);font-weight:500}
+.consent-check-row.checked .consent-check-text{color:var(--text)}
+#startBtn{opacity:0.42;cursor:not-allowed;transition:opacity 0.2s,transform 0.15s}
+#startBtn.ready{opacity:1;cursor:pointer}
+
+@media(max-width:600px){
+  .chart-grid,.insights-grid{grid-template-columns:1fr}
+  .hero-stats{gap:20px}
+  .categories{grid-template-columns:repeat(2,1fr)}
+  .consent-box{padding:20px 18px}
+  .consent-greeting{flex-direction:column;gap:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="logo">SPEC<span>_</span>SURVEY <span>v2.0</span></div>
+    <div class="header-right" id="headerRight">
+      <span style="font-family:var(--mono);font-size:11px;color:var(--text3)" id="headerStatus">취업 스펙 인식 연구</span>
+      <div style="position:relative" id="adminWidget">
+        <button class="btn btn-ghost btn-sm" id="adminToggleBtn" onclick="toggleAdminWidget()" style="font-family:var(--mono);font-size:11px;letter-spacing:0.05em">🔐 관리자</button>
+        <div id="adminDropdown" style="display:none;position:absolute;right:0;top:calc(100% + 8px);background:var(--navy2);border:1px solid var(--border2);border-radius:6px;padding:14px;width:240px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,0.4)">
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-bottom:8px;letter-spacing:0.05em">ADMIN ACCESS</div>
+          <div style="display:flex;gap:6px">
+            <input class="admin-input" type="password" id="adminPwHeader" placeholder="비밀번호" style="flex:1;padding:7px 10px" onkeydown="if(event.key==='Enter')tryAdminHeader()">
+            <button class="btn btn-primary btn-sm" onclick="tryAdminHeader()" style="white-space:nowrap">확인</button>
+          </div>
+          <div class="err-flash" id="adminErrHeader" style="display:none;margin-top:6px">비밀번호 오류</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══ HOME ══ -->
+<div id="home" class="screen active">
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-eyebrow">2025 취업 스펙 인식 조사</div>
+      <h1>취준생이 바라보는<br><em>스펙의 무게</em>를 측정합니다</h1>
+      <p>학력·어학·인턴십·자격증·포트폴리오 등 취업 스펙 항목에 대한 중요도와 실효성 인식을 40문항으로 정밀 분석합니다.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-val">40</div><div class="hero-stat-lbl">문항 수</div></div>
+        <div class="hero-stat"><div class="hero-stat-val">8</div><div class="hero-stat-lbl">스펙 카테고리</div></div>
+        <div class="hero-stat"><div class="hero-stat-val">~10분</div><div class="hero-stat-lbl">소요 시간</div></div>
+      </div>
+      <div class="categories">
+        <div class="cat-card"><div class="cat-icon">👤</div><div class="cat-name">기본 정보</div><div class="cat-count">5문항</div></div>
+        <div class="cat-card"><div class="cat-icon">🎓</div><div class="cat-name">학력 & 학점</div><div class="cat-count">5문항</div></div>
+        <div class="cat-card"><div class="cat-icon">🌐</div><div class="cat-name">어학 & 글로벌 역량</div><div class="cat-count">5문항</div></div>
+        <div class="cat-card"><div class="cat-icon">💼</div><div class="cat-name">인턴십 & 실무 경험</div><div class="cat-count">5문항</div></div>
+        <div class="cat-card"><div class="cat-icon">📜</div><div class="cat-name">자격증</div><div class="cat-count">5문항</div></div>
+        <div class="cat-card"><div class="cat-icon">📁</div><div class="cat-name">포트폴리오 & 프로젝트</div><div class="cat-count">5문항</div></div>
+        <div class="cat-card"><div class="cat-icon">🏆</div><div class="cat-name">대외활동 & 공모전</div><div class="cat-count">5문항</div></div>
+        <div class="cat-card"><div class="cat-icon">💭</div><div class="cat-name">취업 시장 인식 & 제언</div><div class="cat-count">5문항</div></div>
+      </div>
+
+      <!-- 협조 인사말 + 정보동의 -->
+      <div class="consent-box">
+        <div class="consent-greeting">
+          <div class="consent-greeting-icon">🙏</div>
+          <div>
+            <div class="consent-greeting-title">설문 참여에 앞서 안내 말씀 드립니다</div>
+            <p class="consent-greeting-body">본 설문조사는 취준생의 취업 스펙 인식 실태를 파악하고, 채용 문화 개선을 위한 기초 자료를 수집하기 위해 기획되었습니다. 응답 소요 시간은 약 10분이며, 수집된 모든 응답은 연구 목적으로만 활용됩니다. 바쁘신 중에도 소중한 시간을 내어 참여해 주셔서 진심으로 감사드립니다.</p>
+          </div>
+        </div>
+        <div class="consent-divider"></div>
+        <div class="consent-items">
+          <div class="consent-item-row">
+            <span class="consent-bullet">📋</span>
+            <span><strong>수집 항목</strong> 학력, 어학 성적, 인턴십 경험, 자격증, 포트폴리오, 대외활동, 취업 인식 등 스펙 관련 정보</span>
+          </div>
+          <div class="consent-item-row">
+            <span class="consent-bullet">🎯</span>
+            <span><strong>수집 목적</strong> 취업 스펙 중요도·실효성 인식 조사 및 통계 분석</span>
+          </div>
+          <div class="consent-item-row">
+            <span class="consent-bullet">🔒</span>
+            <span><strong>보관 방식</strong> 브라우저 로컬 스토리지에 익명으로 저장되며, 개인 식별 정보는 수집하지 않습니다</span>
+          </div>
+          <div class="consent-item-row">
+            <span class="consent-bullet">🗓</span>
+            <span><strong>보관 기간</strong> 본 연구 종료 시까지 보관 후 파기</span>
+          </div>
+        </div>
+        <div class="consent-check-row" id="consentLabel" onclick="handleConsentClick()">
+          <div class="custom-checkbox" id="consentBox">
+            <svg id="consentCheck" width="12" height="12" viewBox="0 0 12 12" style="display:none"><polyline points="1.5,6 4.5,9 10.5,3" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <input type="checkbox" id="consentChk" style="position:absolute;opacity:0;width:0;height:0" tabindex="-1">
+          <span class="consent-check-text">위 개인정보 수집 및 이용에 동의합니다 <span style="color:var(--accent3)">*</span></span>
+        </div>
+        <div id="consentErr" style="display:none;font-size:12px;color:var(--accent3);font-family:var(--mono);margin-top:8px;padding-left:30px">⚠ 설문 시작 전 동의가 필요합니다</div>
+      </div>
+
+      <button class="btn btn-primary" id="startBtn" onclick="goSurvey()">설문 시작하기 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SURVEY ══ -->
+<div id="survey" class="screen">
+  <div class="wrap">
+    <div class="survey-header">
+      <div class="survey-meta">
+        <span class="tag tag-a" id="curSection">섹션 1</span>
+        <span style="font-size:13px;color:var(--text3)" id="curSectionName">학력 / GPA</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="pFill" style="width:0%"></div></div>
+        <div class="progress-meta">
+          <span id="pLeft">섹션 1/8</span>
+          <span id="pRight">0% 완료</span>
+        </div>
+      </div>
+    </div>
+    <div id="qContainer"></div>
+    <div class="survey-nav">
+      <button class="btn btn-ghost" id="prevBtn" onclick="prevSection()" style="display:none">← 이전 섹션</button>
+      <span class="page-info" id="pageInfo"></span>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextSection()">다음 섹션 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ANALYZING ══ -->
+<div id="analyzing" class="screen">
+  <div class="wrap" style="text-align:center;padding:80px 0">
+    <div class="loader-bars">
+      <div class="bar-anim"></div><div class="bar-anim"></div><div class="bar-anim"></div>
+      <div class="bar-anim"></div><div class="bar-anim"></div><div class="bar-anim"></div>
+      <div class="bar-anim"></div>
+    </div>
+    <div class="loader-title">응답 분석 중</div>
+    <div class="loader-sub">40개 문항 응답을 바탕으로 스펙 인식 패턴을 분석합니다</div>
+    <div class="loader-msg" id="loaderMsg">데이터 집계 중...</div>
+  </div>
+</div>
+
+<!-- ══ RESULT ══ -->
+<div id="result" class="screen">
+  <div class="wrap">
+    <div class="result-header">
+      <div class="result-eyebrow">분석 완료 · 2025 스펙 인식 리포트</div>
+      <div class="result-title" id="rTitle">결과를 불러오는 중...</div>
+      <div class="result-sub" id="rSub"></div>
+    </div>
+
+    <!-- KPI -->
+    <div class="kpi-row" id="kpiRow"></div>
+
+    <!-- Charts row 1 -->
+    <div class="chart-grid">
+      <div class="chart-card">
+        <div class="chart-card-title">IMPORTANCE PERCEPTION</div>
+        <div class="chart-card-main">스펙 항목별 중요도 인식</div>
+        <div class="chart-canvas-wrap"><canvas id="chartImportance" height="200"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">EFFICACY PERCEPTION</div>
+        <div class="chart-card-main">스펙 항목별 실효성 인식</div>
+        <div class="chart-canvas-wrap"><canvas id="chartEfficacy" height="200"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Gap chart -->
+    <div class="chart-grid full" style="margin-bottom:16px">
+      <div class="chart-card">
+        <div class="chart-card-title">IMPORTANCE vs EFFICACY GAP</div>
+        <div class="chart-card-main">중요도 vs 실효성 괴리 분석</div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>중요도</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--accent);opacity:0.7"></div>실효성</div>
+        </div>
+        <div id="gapChart"></div>
+      </div>
+    </div>
+
+    <!-- Charts row 2 -->
+    <div class="chart-grid">
+      <div class="chart-card">
+        <div class="chart-card-title">FIELD DISTRIBUTION</div>
+        <div class="chart-card-main">희망 직군 분포</div>
+        <div class="chart-canvas-wrap"><canvas id="chartField" height="200"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">STRESS INDEX</div>
+        <div class="chart-card-main">스펙 스트레스 지수</div>
+        <div class="chart-canvas-wrap"><canvas id="chartStress" height="200"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Insights -->
+    <div class="chart-card" style="margin-bottom:16px">
+      <div class="chart-card-title">AI INSIGHTS</div>
+      <div class="chart-card-main">핵심 분석 인사이트</div>
+      <div class="insights-grid" id="insightsGrid"></div>
+      <div style="border-top:1px solid var(--border);padding-top:14px;margin-top:4px">
+        <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-bottom:6px">맞춤 조언</div>
+        <div style="font-size:14px;color:var(--text2);line-height:1.8" id="rRecommend"></div>
+      </div>
+    </div>
+
+    <!-- Full response log -->
+    <div class="chart-card" style="margin-bottom:32px">
+      <div class="chart-card-title">RESPONSE LOG</div>
+      <div class="chart-card-main">전체 응답 기록</div>
+      <table class="resp-table">
+        <thead><tr><th>#</th><th>문항</th><th>응답</th></tr></thead>
+        <tbody id="respLog"></tbody>
+      </table>
+    </div>
+
+    <div style="display:flex;gap:12px;justify-content:center;padding-bottom:48px">
+      <button class="btn btn-ghost" onclick="goHome()">처음으로</button>
+      <button class="btn btn-outline" onclick="window.print()">리포트 출력</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADMIN ══ -->
+<div id="admin" class="screen">
+  <div class="wrap">
+    <div class="admin-header">
+      <div>
+        <div class="admin-title">관리자 분석 패널</div>
+        <div style="margin-top:6px;display:flex;gap:8px;align-items:center">
+          <span class="admin-badge">🔐 인증됨</span>
+          <span style="font-size:12px;color:var(--text3)">ADMIN MODE · 실시간 응답 집계</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost btn-sm" onclick="loadAdmin()">↺ 새로고침</button>
+        <button class="btn btn-danger btn-sm" onclick="clearData()">전체 삭제</button>
+        <button class="btn btn-ghost btn-sm" onclick="goHome()">로그아웃</button>
+      </div>
+    </div>
+
+    <!-- Admin KPI -->
+    <div class="kpi-row" id="adminKpi"></div>
+
+    <!-- Aggregate charts from real data -->
+    <div class="chart-grid" style="margin-bottom:16px">
+      <div class="chart-card">
+        <div class="chart-card-title">AGGREGATE · IMPORTANCE</div>
+        <div class="chart-card-main">스펙 항목별 평균 중요도</div>
+        <div id="adminImpChart"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">AGGREGATE · EFFICACY</div>
+        <div class="chart-card-main">스펙 항목별 평균 실효성</div>
+        <div id="adminEffChart"></div>
+      </div>
+    </div>
+
+    <div class="chart-grid" style="margin-bottom:16px">
+      <div class="chart-card">
+        <div class="chart-card-title">FIELD DISTRIBUTION</div>
+        <div class="chart-card-main">희망 직군 분포</div>
+        <div id="adminFieldChart"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">STRESS DISTRIBUTION</div>
+        <div class="chart-card-main">스트레스 지수 분포</div>
+        <canvas id="adminStressChart" height="180"></canvas>
+      </div>
+    </div>
+
+    <!-- Gap analysis from real aggregate -->
+    <div class="chart-grid full" style="margin-bottom:16px">
+      <div class="chart-card">
+        <div class="chart-card-title">AGGREGATE · IMPORTANCE vs EFFICACY GAP</div>
+        <div class="chart-card-main">전체 응답 기반 중요도 vs 실효성 괴리</div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>중요도(평균)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--accent);opacity:0.7"></div>실효성(평균)</div>
+        </div>
+        <div id="adminGapChart"></div>
+      </div>
+    </div>
+
+    <!-- Top responses analysis -->
+    <div class="chart-grid full" style="margin-bottom:16px">
+      <div class="chart-card">
+        <div class="chart-card-title">TOP SPEC RANKING</div>
+        <div class="chart-card-main">응답자가 꼽은 가장 중요한 스펙</div>
+        <div id="adminTopSpecChart"></div>
+      </div>
+    </div>
+
+    <!-- Session log with detail expand -->
+    <div class="chart-card" style="margin-bottom:16px">
+      <div class="chart-card-title">SESSION LOG</div>
+      <div class="chart-card-main">수집된 응답 세션 <span id="sessionCount" style="color:var(--accent);font-family:var(--mono);font-size:13px"></span></div>
+      <div id="sessionList" class="session-list"></div>
+    </div>
+
+    <!-- Session detail modal (inline) -->
+    <div id="sessionDetail" style="display:none;margin-bottom:16px" class="chart-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <div>
+          <div class="chart-card-title">SESSION DETAIL</div>
+          <div class="chart-card-main" id="detailTitle">세션 상세</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="closeDetail()">닫기 ✕</button>
+      </div>
+      <div id="detailKpi" class="kpi-row" style="margin-bottom:16px"></div>
+      <table class="resp-table" id="detailTable">
+        <thead><tr><th>#</th><th>카테고리</th><th>문항</th><th>응답</th></tr></thead>
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Aggregate text report -->
+    <div class="chart-card" style="margin-bottom:48px">
+      <div class="chart-card-title">AGGREGATE REPORT</div>
+      <div class="chart-card-main">집계 인사이트 리포트</div>
+      <button class="btn btn-primary btn-sm" onclick="aggregateAnalysis()">리포트 생성 →</button>
+      <div id="aggResult"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+// QUESTIONS DATA (40문항 — 전면 개편 v3)
+// ══════════════════════════════════════════════════
+const SECTIONS = [
+  /* ─── S1. 응답자 기본 정보 ─── */
+  {
+    id:'bg', name:'기본 정보', icon:'👤', tag:'tag-a',
+    questions:[
+      { id:'b1', type:'single', text:'현재 본인의 상태는 무엇입니까?',
+        opts:['재학 중(졸업 예정 포함)','졸업 후 취업 준비 중','재취업 준비 중','취업 후 이직 준비 중','기타'] },
+      { id:'b2', type:'single', text:'최종 학력(또는 재학 중인 학교 유형)은?',
+        opts:['전문대학 재학/졸업','4년제 일반대 재학/졸업(비수도권)','4년제 일반대 재학/졸업(수도권)','SKY·주요 상위권대 재학/졸업','대학원 이상'] },
+      { id:'b3', type:'single', text:'희망하는 취업 직군은?',
+        opts:['IT·개발·데이터·AI','경영·기획·마케팅','금융·컨설팅·회계','크리에이티브·미디어·콘텐츠','공공기관·공무원·교육','기타'] },
+      { id:'b4', type:'single', text:'취업 준비를 시작한 지 얼마나 되었습니까?',
+        opts:['6개월 미만','6개월~1년','1년~2년','2년~3년','3년 이상'] },
+      { id:'b5', type:'single', text:'현재 월평균 취업 준비 비용(학원·응시료·교재·컨설팅 등)은?',
+        opts:['10만원 미만','10만~30만원','30만~70만원','70만~150만원','150만원 이상'] }
+    ]
+  },
+
+  /* ─── S2. 학력 & 학점 ─── */
+  {
+    id:'edu', name:'학력 & 학점', icon:'🎓', tag:'tag-b',
+    questions:[
+      { id:'e1', type:'scale', text:'출신 학교 이름(학벌)이 서류 합격에 실질적으로 영향을 미친다고 생각하십니까?',
+        sMin:'전혀 그렇지 않다', sMax:'매우 그렇다' },
+      { id:'e2', type:'scale', text:'GPA(학점)이 취업 서류 전형에서 실효성이 있다고 느끼십니까?',
+        sMin:'전혀 없다', sMax:'매우 크다' },
+      { id:'e3', type:'single', text:'학점 관리를 위해 어떤 노력을 했습니까?',
+        opts:['전략적으로 학점 관리(학점 세탁 포함)','정상적으로 수업에 집중','학점보다 다른 스펙에 집중','학점에 거의 신경 쓰지 않음','아직 관리 중'] },
+      { id:'e4', type:'scale', text:'"학벌보다 실력"이라는 채용 문화가 실제로 확산되고 있다고 느끼십니까?',
+        sMin:'전혀 그렇지 않다', sMax:'매우 그렇다' },
+      { id:'e5', type:'text', text:'학력·학점 스펙과 관련해 가장 불합리하다고 느낀 경험을 간략히 적어주세요. (선택)' }
+    ]
+  },
+
+  /* ─── S3. 어학 & 글로벌 역량 ─── */
+  {
+    id:'lang', name:'어학 & 글로벌 역량', icon:'🌐', tag:'tag-c',
+    questions:[
+      { id:'l1', type:'single', text:'현재 보유한 공인 어학 성적 중 가장 높은 수준은?',
+        opts:['없음','TOEIC 600 미만 또는 동급','TOEIC 600~800 또는 동급','TOEIC 800~950 또는 동급','TOEIC 950 이상·OPIc AL·TEPS 상위'] },
+      { id:'l2', type:'scale', text:'공인 어학 성적이 지원 직군에서 실제로 중요하게 평가된다고 생각하십니까?',
+        sMin:'전혀 그렇지 않다', sMax:'매우 그렇다' },
+      { id:'l3', type:'scale', text:'어학 성적이 실제 업무에서의 의사소통 능력을 제대로 반영한다고 생각하십니까?',
+        sMin:'전혀 그렇지 않다', sMax:'완벽히 반영한다' },
+      { id:'l4', type:'single', text:'어학 성적 취득에 들인 총 누적 비용은?',
+        opts:['거의 없음(독학)','50만원 미만','50~150만원','150~400만원','400만원 이상'] },
+      { id:'l5', type:'scale', text:'어학 성적 준비에 투자한 시간·비용 대비 취업에 실질적으로 도움이 되었습니까?',
+        sMin:'전혀 도움 안 됨', sMax:'매우 도움됨' }
+    ]
+  },
+
+  /* ─── S4. 인턴십 & 실무 경험 ─── */
+  {
+    id:'intern', name:'인턴십 & 실무 경험', icon:'💼', tag:'tag-d',
+    questions:[
+      { id:'i1', type:'single', text:'현재까지 인턴십·현장실습·계약직 등 실무 경험의 총 기간은?',
+        opts:['없음','3개월 미만','3개월~6개월','6개월~1년','1년 이상'] },
+      { id:'i2', type:'scale', text:'인턴십 경험이 취업 성공에 결정적인 스펙이라고 생각하십니까?',
+        sMin:'전혀 그렇지 않다', sMax:'가장 결정적이다' },
+      { id:'i3', type:'single', text:'인턴십 지원 시 가장 큰 진입 장벽은 무엇입니까?',
+        opts:['학벌·학점 커트라인','인턴 공고 자체의 정보 부족','과도한 경쟁률','인맥·추천 없이 지원 어려움','지원 시기·기간 불일치'] },
+      { id:'i4', type:'scale', text:'인턴십이 단순 서류용 스펙이 아니라 실제 역량 개발에 기여했습니까?',
+        sMin:'전혀 기여 안 함', sMax:'매우 크게 기여함' },
+      { id:'i5', type:'scale', text:'인턴십 없이도 포트폴리오·프로젝트만으로 충분히 취업이 가능하다고 생각하십니까?',
+        sMin:'전혀 그렇지 않다', sMax:'충분히 가능하다' }
+    ]
+  },
+
+  /* ─── S5. 자격증 ─── */
+  {
+    id:'cert', name:'자격증', icon:'📜', tag:'tag-a',
+    questions:[
+      { id:'c1', type:'single', text:'취업 목적으로 취득하거나 준비 중인 자격증 수는?',
+        opts:['없음','1개','2~3개','4~5개','6개 이상'] },
+      { id:'c2', type:'single', text:'현재 준비 중이거나 가장 중요하게 여기는 자격증 유형은?',
+        opts:['IT·기술(정처기·AWS·SQLD 등)','금융·회계(CPA·CFA·FRM 등)','어학·번역(통번역사 등)','국가 전문직(변호사·의사·회계사 등)','기타 기사·산업기사·기능사'] },
+      { id:'c3', type:'scale', text:'해당 자격증이 실제 채용 과정에서 변별력을 가진다고 생각하십니까?',
+        sMin:'전혀 없다', sMax:'매우 크다' },
+      { id:'c4', type:'scale', text:'자격증이 실제 직무 수행 능력을 반영하는 유효한 지표라고 생각하십니까?',
+        sMin:'전혀 그렇지 않다', sMax:'매우 그렇다' },
+      { id:'c5', type:'scale', text:'자격증 취득에 들인 노력 대비 취업에 실질적으로 도움이 되었습니까?',
+        sMin:'전혀 도움 안 됨', sMax:'매우 도움됨' }
+    ]
+  },
+
+  /* ─── S6. 포트폴리오 & 프로젝트 ─── */
+  {
+    id:'port', name:'포트폴리오 & 프로젝트', icon:'📁', tag:'tag-b',
+    questions:[
+      { id:'p1', type:'single', text:'현재 포트폴리오 또는 개인 프로젝트 결과물의 보유 수준은?',
+        opts:['없음','아이디어만 있고 미착수','기초 수준 1~2개 보유','직무 연관 3개 이상 보유','공개 배포·수상·채택 경험 있음'] },
+      { id:'p2', type:'scale', text:'포트폴리오·개인 프로젝트가 학점·자격증보다 채용에 더 효과적이라고 생각하십니까?',
+        sMin:'전혀 그렇지 않다', sMax:'압도적으로 효과적이다' },
+      { id:'p3', type:'multi', text:'포트폴리오 준비에서 가장 어려운 점을 모두 선택하세요.',
+        opts:['무엇을 담아야 할지 기준 불명확','팀 프로젝트 vs 개인 구분 어려움','실무 수준 결과물 만들기 어려움','피드백·멘토링 경로 부재','시간·체력 부족','기술 스택 선택의 어려움'] },
+      { id:'p4', type:'scale', text:'깃허브·노션·개인 웹사이트 등 온라인 포트폴리오가 채용 담당자에게 실제로 검토된다고 생각하십니까?',
+        sMin:'거의 안 본다', sMax:'매우 중요하게 본다' },
+      { id:'p5', type:'scale', text:'포트폴리오 없이 스펙(학력·점수)만으로 원하는 기업에 취업할 수 있다고 생각하십니까?',
+        sMin:'충분히 가능하다', sMax:'거의 불가능하다' }
+    ]
+  },
+
+  /* ─── S7. 대외활동 & 공모전 ─── */
+  {
+    id:'ext', name:'대외활동 & 공모전', icon:'🏆', tag:'tag-c',
+    questions:[
+      { id:'x1', type:'single', text:'취업과 관련된 대외활동·공모전 참여 경험은?',
+        opts:['없음','참가만 함(미수상)','공모전 입상 경험 있음','기업·기관 서포터즈·홍보대사','학회·스터디·창업팀 운영'] },
+      { id:'x2', type:'scale', text:'대외활동·공모전 수상 이력이 서류 합격에 실질적인 영향을 미친다고 생각하십니까?',
+        sMin:'전혀 영향 없다', sMax:'매우 크게 영향 미친다' },
+      { id:'x3', type:'scale', text:'대외활동이 자기소개서·면접에서 활용 가능한 콘텐츠를 만들어 주는가?',
+        sMin:'전혀 그렇지 않다', sMax:'매우 효과적이다' },
+      { id:'x4', type:'single', text:'대외활동 참여 시 가장 우선시하는 기준은?',
+        opts:['직무 직결성(경험·역량 증명)','브랜드·기업 네임밸류','네트워킹·멘토 연결 기회','금전적 보상(상금·장학금)','순수한 관심과 열정'] },
+      { id:'x5', type:'scale', text:'"대외활동은 스펙 쌓기용 이벤트"라는 인식이 얼마나 현실을 반영한다고 생각하십니까?',
+        sMin:'전혀 반영 안 함', sMax:'완전히 현실이다' }
+    ]
+  },
+
+  /* ─── S8. 취업 시장 인식 & 제언 ─── */
+  {
+    id:'overall', name:'취업 시장 인식 & 제언', icon:'💭', tag:'tag-d',
+    questions:[
+      { id:'o1', type:'single', text:'스펙 대비 실제 취업 성공률이 어느 수준이라고 생각하십니까?',
+        opts:['스펙이 높으면 반드시 취업된다','스펙이 중요하지만 절대적이지 않다','스펙보다 운·타이밍이 더 중요하다','스펙보다 면접·퍼스낼리티가 더 중요하다','스펙은 거의 의미 없다'] },
+      { id:'o2', type:'single', text:'현재 가장 중요하게 쌓고 있는 스펙은?',
+        opts:['학력·학점','어학 성적','인턴십·실무 경험','자격증','포트폴리오·프로젝트·공모전'] },
+      { id:'o3', type:'scale', text:'스펙 준비로 인한 현재 심리적 스트레스 수준은?',
+        sMin:'전혀 없다', sMax:'극심하다' },
+      { id:'o4', type:'multi', text:'취업 시장에서 가장 시급히 개선이 필요하다고 생각하는 것을 모두 선택하세요.',
+        opts:['스펙 중심 서류 컷 폐지','블라인드 채용 확대','인턴십 기회 균등화','직무 중심 역량 평가 전환','채용 일정·정보 투명화','기업 처우·복지 개선','취준생 심리 지원 프로그램'] },
+      { id:'o5', type:'scale', text:'현재의 스펙 중심 채용 문화가 10년 내에 바뀔 것이라고 생각하십니까?',
+        sMin:'절대 바뀌지 않는다', sMax:'반드시 바뀔 것이다' },
+      { id:'o6', type:'text', text:'취업 스펙에 관해 채용 담당자·정책 입안자에게 하고 싶은 말이 있다면 자유롭게 적어주세요. (선택)' }
+    ]
+  }
+];
+
+// ══════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════
+const STORAGE = 'spec_v2_sessions';
+const ADMIN_PW = '12345';
+let curSection = 0;
+let answers = {};
+let charts = {};
+
+// ══════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function goHome() { show('home'); }
+
+function handleConsentClick() {
+  const chk = document.getElementById('consentChk');
+  chk.checked = !chk.checked;
+  toggleConsent(chk);
+}
+
+function toggleConsent(chk) {
+  const label    = document.getElementById('consentLabel');
+  const checkSvg = document.getElementById('consentCheck');
+  const startBtn = document.getElementById('startBtn');
+  const err      = document.getElementById('consentErr');
+  if (chk.checked) {
+    label.classList.add('checked');
+    checkSvg.style.display = 'block';
+    startBtn.classList.add('ready');
+    err.style.display = 'none';
+  } else {
+    label.classList.remove('checked');
+    checkSvg.style.display = 'none';
+    startBtn.classList.remove('ready');
+  }
+}
+
+function goSurvey() {
+  const chk = document.getElementById('consentChk');
+  const err = document.getElementById('consentErr');
+  if (!chk || !chk.checked) {
+    err.style.display = 'block';
+    document.getElementById('consentLabel').scrollIntoView({behavior:'smooth', block:'center'});
+    document.getElementById('consentLabel').style.animation = 'none';
+    setTimeout(() => { document.getElementById('consentLabel').style.borderColor = 'var(--accent3)'; }, 0);
+    setTimeout(() => { document.getElementById('consentLabel').style.borderColor = ''; }, 1400);
+    return;
+  }
+  curSection = 0;
+  answers = {};
+  renderSection();
+  show('survey');
+}
+
+// ══════════════════════════════════════════════════
+// SURVEY RENDER
+// ══════════════════════════════════════════════════
+function renderSection() {
+  const sec = SECTIONS[curSection];
+  const totalQ = SECTIONS.reduce((s,x) => s+x.questions.length, 0);
+  const doneQ = SECTIONS.slice(0, curSection).reduce((s,x) => s+x.questions.length, 0);
+  const pct = Math.round(doneQ / totalQ * 100);
+
+  document.getElementById('curSection').textContent = `섹션 ${curSection+1}`;
+  document.getElementById('curSection').className = `tag ${sec.tag}`;
+  document.getElementById('curSectionName').textContent = `${sec.icon} ${sec.name}`;
+  document.getElementById('pFill').style.width = pct + '%';
+  document.getElementById('pLeft').textContent = `섹션 ${curSection+1}/8`;
+  document.getElementById('pRight').textContent = `${pct}% 완료`;
+  document.getElementById('prevBtn').style.display = curSection > 0 ? '' : 'none';
+  document.getElementById('nextBtn').textContent = curSection < SECTIONS.length-1 ? '다음 섹션 →' : '제출하기 ✓';
+
+  const totalInSec = sec.questions.length;
+  document.getElementById('pageInfo').textContent = `${totalInSec}개 문항`;
+
+  let html = `<div class="section-label">${sec.icon} ${sec.name}</div><div class="q-group">`;
+  sec.questions.forEach((q, qi) => {
+    const globalNum = doneQ + qi + 1;
+    const ans = answers[q.id];
+    const answered = ans !== undefined && ans !== '' && !(Array.isArray(ans) && ans.length === 0);
+    html += `<div class="q-card ${answered?'answered':''}" id="qcard_${q.id}">
+      <div class="q-num">Q${globalNum.toString().padStart(2,'0')} · ${sec.name}</div>
+      <div class="q-text">${q.text}</div>`;
+
+    if (q.type === 'single') {
+      html += `<div class="opts">`;
+      q.opts.forEach(opt => {
+        const sel = answers[q.id] === opt ? 'sel' : '';
+        html += `<div class="opt ${sel}" onclick="pickSingle('${q.id}','${opt.replace(/'/g,"\\'")}',this)">
+          <div class="opt-dot"></div><span>${opt}</span></div>`;
+      });
+      html += `</div>`;
+    } else if (q.type === 'scale') {
+      html += `<div class="scale-wrap">
+        <div class="scale-labels"><span>${q.sMin}</span><span>${q.sMax}</span></div>
+        <div class="scale-btns">`;
+      for(let v=1;v<=5;v++) {
+        const sel = answers[q.id] == v ? 'sel' : '';
+        html += `<button class="scale-btn ${sel}" onclick="pickScale('${q.id}',${v},this)">${v}</button>`;
+      }
+      html += `</div></div>`;
+    } else if (q.type === 'multi') {
+      html += `<div class="multi-opts">`;
+      q.opts.forEach(opt => {
+        const sel = (answers[q.id]||[]).includes(opt) ? 'sel' : '';
+        html += `<div class="multi-opt ${sel}" onclick="toggleMulti('${q.id}','${opt.replace(/'/g,"\\'")}',this)">${opt}</div>`;
+      });
+      html += `</div>`;
+    } else {
+      const val = answers[q.id] || '';
+      html += `<textarea class="survey-textarea" placeholder="자유롭게 작성해주세요 (선택 사항)" onchange="answers['${q.id}']=this.value">${val}</textarea>`;
+    }
+    html += `</div>`;
+  });
+  html += `</div>`;
+  document.getElementById('qContainer').innerHTML = html;
+}
+
+function pickSingle(qid, val, el) {
+  answers[qid] = val;
+  el.closest('.opts').querySelectorAll('.opt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('qcard_' + qid)?.classList.add('answered');
+}
+
+function pickScale(qid, val, el) {
+  answers[qid] = val;
+  el.closest('.scale-btns').querySelectorAll('.scale-btn').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('qcard_' + qid)?.classList.add('answered');
+}
+
+function toggleMulti(qid, val, el) {
+  if (!answers[qid]) answers[qid] = [];
+  const idx = answers[qid].indexOf(val);
+  if (idx >= 0) { answers[qid].splice(idx,1); el.classList.remove('sel'); }
+  else { answers[qid].push(val); el.classList.add('sel'); }
+  const answered = answers[qid].length > 0;
+  document.getElementById('qcard_' + qid)?.classList.toggle('answered', answered);
+}
+
+function prevSection() {
+  if (curSection > 0) { curSection--; renderSection(); }
+}
+
+function nextSection() {
+  // Validate required questions (non-text)
+  const sec = SECTIONS[curSection];
+  const missing = sec.questions.filter(q => q.type !== 'text' && (answers[q.id] === undefined || answers[q.id] === ''));
+  if (missing.length > 0) {
+    const el = document.getElementById('qcard_' + missing[0].id);
+    el?.scrollIntoView({behavior:'smooth', block:'center'});
+    el?.style && (el.style.borderColor = 'var(--accent3)');
+    setTimeout(() => el?.style && (el.style.borderColor = ''), 1500);
+    return;
+  }
+  if (curSection < SECTIONS.length - 1) {
+    curSection++;
+    renderSection();
+  } else {
+    submitSurvey();
+  }
+}
+
+// ══════════════════════════════════════════════════
+// SUBMIT & ANALYZE
+// ══════════════════════════════════════════════════
+function submitSurvey() {
+  show('analyzing');
+  const msgs = ['데이터 집계 중...','스펙 중요도 점수화 중...','실효성 격차 계산 중...','패턴 분석 중...','인사이트 추출 중...','리포트 생성 중...'];
+  let mi = 0;
+  const ticker = setInterval(() => {
+    document.getElementById('loaderMsg').textContent = msgs[Math.min(++mi, msgs.length-1)];
+  }, 600);
+
+  setTimeout(() => {
+    clearInterval(ticker);
+    const result = buildResult();
+    saveSession(result);
+    renderResult(result);
+    show('result');
+  }, 3600);
+}
+
+// ══════════════════════════════════════════════════
+// BUILD RESULT (deterministic scoring)
+// ══════════════════════════════════════════════════
+function buildResult() {
+  // Importance scores (from scale questions)
+  const scaleMap = {
+    '학력·학점': ['e2', 'e3'],
+    '어학 성적': ['l2', 'l5'],
+    '인턴십':    ['i2', 'i3'],
+    '자격증':    ['c2', 'c3'],
+    '포트폴리오':['p2', 'p3'],
+    '대외활동':  ['x2', 'x3'],
+    '네트워크':  ['n1', 'n4'],
+  };
+  const efficacyMap = {
+    '학력·학점': ['e3'],
+    '어학 성적': ['l3', 'l5'],
+    '인턴십':    ['i3'],
+    '자격증':    ['c3'],
+    '포트폴리오':['p3'],
+    '대외활동':  ['x3'],
+    '네트워크':  ['n4'],
+  };
+
+  function avgScale(keys) {
+    const vals = keys.map(k => Number(answers[k])).filter(v => v > 0);
+    if (!vals.length) return 3;
+    return vals.reduce((a,b)=>a+b,0)/vals.length;
+  }
+
+  const specs = Object.keys(scaleMap);
+  const importance = specs.map(s => ({ spec:s, score: Math.round(avgScale(scaleMap[s])*20) }));
+  const efficacy   = specs.map(s => ({ spec:s, score: Math.round(avgScale(efficacyMap[s])*20) }));
+
+  const field   = answers['b3'] || '기타';
+  const stress  = Number(answers['o3']) || 3;
+  const topSpec = answers['o2'] || '인턴십·실무 경험';
+  const period  = answers['b4'] || '1년~2년';
+  const impAvg  = Math.round(importance.reduce((s,i)=>s+i.score,0)/importance.length);
+  const effAvg  = Math.round(efficacy.reduce((s,i)=>s+i.score,0)/efficacy.length);
+  const gap     = impAvg - effAvg;
+
+  // Stress distribution (simulated around response)
+  const stressDist = [12,22,28,22,16].map((v,i) => i === stress-1 ? v+15 : v);
+
+  const insightsList = generateInsights(importance, efficacy, answers, gap, stress);
+  const recommend = generateRecommend(field, topSpec, gap, stress);
+
+  return { importance, efficacy, field, stress, stressDist, topSpec, period, impAvg, effAvg, gap, insightsList, recommend, answers, ts: new Date().toLocaleString() };
+}
+
+function generateInsights(imp, eff, ans, gap, stress) {
+  const list = [];
+  const topImp = [...imp].sort((a,b)=>b.score-a.score)[0];
+  const topEff = [...eff].sort((a,b)=>b.score-a.score)[0];
+  const gapSpec = imp.map((i,idx)=>({spec:i.spec, diff: i.score - eff[idx].score})).sort((a,b)=>b.diff-a.diff)[0];
+
+  list.push(`응답자는 <strong>${topImp.spec}</strong>을 가장 중요한 스펙(${topImp.score}점)으로 인식하고 있습니다.`);
+  list.push(`실효성 측면에서는 <strong>${topEff.spec}</strong>이 ${topEff.score}점으로 가장 유효하다고 느끼고 있습니다.`);
+  list.push(`중요도-실효성 괴리가 가장 큰 항목은 <strong>${gapSpec.spec}</strong>(괴리 ${gapSpec.diff}점)으로, 기대와 현실의 차이가 뚜렷합니다.`);
+
+  if (stress >= 4) list.push(`스펙 스트레스 지수가 <strong>${stress}/5</strong>로 높습니다. 과도한 스펙 준비로 번아웃이 우려됩니다.`);
+  else if (stress <= 2) list.push(`스트레스 지수 <strong>${stress}/5</strong>로 비교적 안정적인 상태에서 준비 중입니다.`);
+  else list.push(`스트레스 지수 <strong>3/5</strong>로 보통 수준을 유지하며 준비 중입니다.`);
+
+  if (ans['i5'] >= 4) list.push(`인턴십 없이도 취업 가능하다는 인식이 높아, 다양한 경로로 역량 증명을 시도하고 있습니다.`);
+  else list.push(`인턴십 경험을 필수 스펙으로 인식하는 경향이 강하게 나타납니다.`);
+
+  return list;
+}
+
+function generateRecommend(field, topSpec, gap, stress) {
+  let msg = `희망 직군(${field}) 기준으로, `;
+  if (topSpec === '포트폴리오·프로젝트·공모전') msg += '포트폴리오 중심 전략이 적합합니다. 실제 프로젝트 결과물을 공개 저장소에 정리하면 강력한 차별점이 됩니다. ';
+  else if (topSpec === '인턴십·실무 경험') msg += '단기 인턴이라도 직무 연관 경험을 쌓아두면 서류 통과율이 크게 높아집니다. ';
+  else if (topSpec === '어학 성적') msg += '어학 성적은 일정 기준 이상이면 추가 투자 대비 효과가 감소하므로, 직무 역량 강화에 시간을 재배분하는 것을 권장합니다. ';
+  else if (topSpec === '학력·학점') msg += '학벌·학점의 중요성은 기업·직군마다 다릅니다. 직무 연결 경험을 병행해 차별점을 만드세요. ';
+  else msg += `${topSpec} 중심으로 집중 준비하되, `;
+
+  if (gap > 15) msg += '중요도와 실효성 간 괴리가 큰 편입니다. 체감 효과가 낮은 스펙보다 직무 연결성 높은 항목에 집중하세요.';
+  else msg += '중요도와 실효성이 비교적 균형 잡혀 있습니다. 현재 전략을 유지하면서 취약한 1~2개 항목을 집중 보완하세요.';
+
+  if (stress >= 4) msg += ' 번아웃 방지를 위해 주기적인 휴식과 소규모 목표 달성 경험을 쌓는 것이 중요합니다.';
+  return msg;
+}
+
+// ══════════════════════════════════════════════════
+// RENDER RESULT
+// ══════════════════════════════════════════════════
+function renderResult(r) {
+  document.getElementById('rTitle').innerHTML = `${r.field} 취준생<br><em style="font-style:italic;color:var(--accent)">${r.period}</em> 준비 중`;
+  document.getElementById('rSub').textContent = `스펙 중요도 ${r.impAvg}점 · 실효성 ${r.effAvg}점 · 괴리 ${r.gap}점`;
+
+  // KPI
+  document.getElementById('kpiRow').innerHTML = [
+    { val: r.impAvg, unit: '점', lbl: '평균 중요도 인식', delta: null },
+    { val: r.effAvg, unit: '점', lbl: '평균 실효성 인식', delta: null },
+    { val: r.gap,    unit: '점', lbl: '중요도-실효성 괴리', delta: r.gap > 15 ? '⚠ 괴리 큼' : '✓ 균형 양호', pos: r.gap <= 15 },
+    { val: r.stress, unit: '/5', lbl: '스펙 스트레스 지수', delta: r.stress >= 4 ? '⚠ 높음' : '✓ 양호', pos: r.stress < 4 },
+  ].map(k => `<div class="kpi">
+    <div class="kpi-val">${k.val}<span class="kpi-unit">${k.unit}</span></div>
+    <div class="kpi-lbl">${k.lbl}</div>
+    ${k.delta ? `<div class="kpi-delta ${k.pos?'pos':'neg'}">${k.delta}</div>` : ''}
+  </div>`).join('');
+
+  // Destroy old charts
+  Object.values(charts).forEach(c => c && c.destroy());
+  charts = {};
+
+  const impScores = r.importance.map(i=>i.score);
+  const effScores = r.efficacy.map(i=>i.score);
+  const labels = r.importance.map(i=>i.spec);
+
+  // Importance radar
+  charts.imp = new Chart(document.getElementById('chartImportance'), {
+    type: 'radar',
+    data: {
+      labels,
+      datasets: [{ label:'중요도', data: impScores, fill:true,
+        backgroundColor:'rgba(108,142,245,0.15)', borderColor:'var(--accent)',
+        pointBackgroundColor:'var(--accent)', pointRadius:4 }]
+    },
+    options: { scales:{ r:{ min:0,max:100, ticks:{display:false,stepSize:20}, grid:{color:'rgba(255,255,255,0.06)'}, angleLines:{color:'rgba(255,255,255,0.06)'}, pointLabels:{color:'#8494b0',font:{size:11}} }},
+      plugins:{legend:{display:false}}, responsive:true }
+  });
+
+  // Efficacy radar
+  charts.eff = new Chart(document.getElementById('chartEfficacy'), {
+    type: 'radar',
+    data: {
+      labels,
+      datasets: [{ label:'실효성', data: effScores, fill:true,
+        backgroundColor:'rgba(78,205,196,0.12)', borderColor:'#4ecdc4',
+        pointBackgroundColor:'#4ecdc4', pointRadius:4 }]
+    },
+    options: { scales:{ r:{ min:0,max:100, ticks:{display:false,stepSize:20}, grid:{color:'rgba(255,255,255,0.06)'}, angleLines:{color:'rgba(255,255,255,0.06)'}, pointLabels:{color:'#8494b0',font:{size:11}} }},
+      plugins:{legend:{display:false}}, responsive:true }
+  });
+
+  // Gap horizontal bars
+  let gapHtml = '';
+  r.importance.forEach((item, idx) => {
+    const imp = item.score;
+    const eff = r.efficacy[idx].score;
+    const diff = imp - eff;
+    gapHtml += `<div class="gap-row">
+      <div class="gap-spec">${item.spec}</div>
+      <div class="gap-bars">
+        <div class="gap-bar-imp" style="width:${imp}%"></div>
+        <div class="gap-bar-eff" style="width:${eff}%"></div>
+      </div>
+      <div class="gap-num ${diff>0?'pos':'neg'}">${diff>0?'+':''}${diff}</div>
+    </div>`;
+  });
+  document.getElementById('gapChart').innerHTML = gapHtml;
+
+  // Field (pie-like bar)
+  const fieldData = {
+    'IT·개발·데이터': 28, '경영·마케팅·기획': 22, '금융·회계·컨설팅': 18,
+    '언론·미디어·콘텐츠': 12, '공공·교육': 10, '기타': 10
+  };
+  const fidx = Object.keys(fieldData).indexOf(r.field);
+  if (fidx >= 0) { const vals = Object.values(fieldData); vals[fidx] = Math.min(vals[fidx]+10, 50); }
+
+  charts.field = new Chart(document.getElementById('chartField'), {
+    type:'doughnut',
+    data:{
+      labels: Object.keys(fieldData),
+      datasets:[{ data: Object.values(fieldData), backgroundColor:['#6c8ef5','#4ecdc4','#f5c842','#f07070','#7dd3b0','#495a78'],
+        borderWidth:0, hoverOffset:4 }]
+    },
+    options:{ plugins:{ legend:{ position:'bottom', labels:{color:'#8494b0',font:{size:11},boxWidth:10,padding:8} }}, cutout:'60%', responsive:true }
+  });
+
+  // Stress bar
+  charts.stress = new Chart(document.getElementById('chartStress'), {
+    type:'bar',
+    data:{
+      labels:['1','2','3','4','5'],
+      datasets:[{ label:'비율(%)', data: r.stressDist,
+        backgroundColor: r.stressDist.map((_,i)=>i===r.stress-1?'#6c8ef5':'rgba(108,142,245,0.22)'),
+        borderRadius:3, borderWidth:0 }]
+    },
+    options:{
+      plugins:{ legend:{display:false} },
+      scales:{ x:{grid:{display:false},ticks:{color:'#8494b0',font:{size:11}}}, y:{display:false} },
+      responsive:true
+    }
+  });
+
+  // Insights
+  document.getElementById('insightsGrid').innerHTML = r.insightsList.slice(0,6).map((ins,i)=>
+    `<div class="insight-card"><div class="insight-num">INSIGHT ${String(i+1).padStart(2,'0')}</div><div class="insight-text">${ins}</div></div>`
+  ).join('');
+  document.getElementById('rRecommend').textContent = r.recommend;
+
+  // Response log
+  const allQ = SECTIONS.flatMap(s => s.questions);
+  document.getElementById('respLog').innerHTML = allQ.map((q,i) => {
+    const ans = r.answers[q.id];
+    const display = Array.isArray(ans) ? ans.join(', ') : (ans || '—');
+    const cat = SECTIONS.find(s=>s.questions.includes(q));
+    return `<tr><td>Q${String(i+1).padStart(2,'0')}</td><td>${q.text.slice(0,40)}${q.text.length>40?'…':''}</td><td>${display}</td></tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════
+// STORAGE
+// ══════════════════════════════════════════════════
+function saveSession(result) {
+  try {
+    const sessions = JSON.parse(localStorage.getItem(STORAGE)||'[]');
+    sessions.push({
+      id: Date.now(),
+      ts: result.ts,
+      field: result.field,
+      impAvg: result.impAvg,
+      effAvg: result.effAvg,
+      stress: result.stress,
+      topSpec: result.topSpec,
+      importance: result.importance,
+      efficacy: result.efficacy,
+      stressDist: result.stressDist,
+      answers: result.answers
+    });
+    if (sessions.length > 200) sessions.splice(0, sessions.length-200);
+    localStorage.setItem(STORAGE, JSON.stringify(sessions));
+  } catch(e) {}
+}
+
+// ══════════════════════════════════════════════════
+// ADMIN AUTH (header dropdown)
+// ══════════════════════════════════════════════════
+function toggleAdminWidget() {
+  const dd = document.getElementById('adminDropdown');
+  dd.style.display = dd.style.display === 'none' ? 'block' : 'none';
+  if (dd.style.display === 'block') setTimeout(() => document.getElementById('adminPwHeader').focus(), 50);
+}
+
+document.addEventListener('click', function(e) {
+  const widget = document.getElementById('adminWidget');
+  if (widget && !widget.contains(e.target)) {
+    document.getElementById('adminDropdown').style.display = 'none';
+  }
+});
+
+function tryAdminHeader() {
+  const pw = document.getElementById('adminPwHeader').value;
+  const err = document.getElementById('adminErrHeader');
+  if (pw === ADMIN_PW) {
+    document.getElementById('adminDropdown').style.display = 'none';
+    document.getElementById('adminPwHeader').value = '';
+    err.style.display = 'none';
+    loadAdmin();
+    show('admin');
+  } else {
+    err.style.display = 'block';
+    setTimeout(() => err.style.display='none', 2000);
+  }
+}
+
+// Legacy alias (keep for compatibility if called anywhere)
+function tryAdmin() { tryAdminHeader(); }
+
+// ══════════════════════════════════════════════════
+// ADMIN PANEL — real data driven
+// ══════════════════════════════════════════════════
+let adminCharts = {};
+
+function loadAdmin() {
+  let sessions = [];
+  try { sessions = JSON.parse(localStorage.getItem(STORAGE)||'[]'); } catch(e) {}
+
+  const n = sessions.length;
+  document.getElementById('sessionCount').textContent = `(${n}건)`;
+
+  // ── KPI ──
+  const avgImp = n ? Math.round(sessions.reduce((s,x)=>s+x.impAvg,0)/n) : 0;
+  const avgEff = n ? Math.round(sessions.reduce((s,x)=>s+x.effAvg,0)/n) : 0;
+  const avgStr = n ? (sessions.reduce((s,x)=>s+x.stress,0)/n).toFixed(1) : '—';
+  const avgGap = avgImp - avgEff;
+  const fields  = [...new Set(sessions.map(s=>s.field).filter(Boolean))].length;
+
+  document.getElementById('adminKpi').innerHTML = [
+    {val:n,      unit:'건', lbl:'총 응답 수',         delta:null},
+    {val:avgImp, unit:'점', lbl:'평균 중요도',         delta:null},
+    {val:avgEff, unit:'점', lbl:'평균 실효성',         delta:null},
+    {val:avgGap, unit:'pt', lbl:'평균 중요도-실효성 괴리', delta: avgGap>15?'⚠ 높음':'✓ 양호', pos: avgGap<=15},
+    {val:avgStr, unit:'/5', lbl:'평균 스트레스',       delta: Number(avgStr)>=4?'⚠ 높음':'✓ 양호', pos: Number(avgStr)<4},
+    {val:fields, unit:'종', lbl:'직군 다양성',         delta:null},
+  ].map(k=>`<div class="kpi"><div class="kpi-val">${k.val}<span class="kpi-unit">${k.unit}</span></div><div class="kpi-lbl">${k.lbl}</div>${k.delta?`<div class="kpi-delta ${k.pos?'pos':'neg'}">${k.delta}</div>`:''}</div>`).join('');
+
+  if (!n) {
+    ['adminImpChart','adminEffChart','adminFieldChart','adminGapChart','adminTopSpecChart','sessionList'].forEach(id => {
+      const el = document.getElementById(id);
+      if(el) el.innerHTML = '<div class="empty-state">수집된 응답이 없습니다</div>';
+    });
+    return;
+  }
+
+  const specs = ['학력·학점','어학 성적','인턴십','자격증','포트폴리오','대외활동','네트워크'];
+
+  // ── Aggregate importance per spec ──
+  const aggImp = specs.map((spec, si) => {
+    const vals = sessions.map(s => s.importance?.[si]?.score).filter(v => v != null);
+    return vals.length ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) : 0;
+  });
+
+  // ── Aggregate efficacy per spec ──
+  const aggEff = specs.map((spec, si) => {
+    const vals = sessions.map(s => s.efficacy?.[si]?.score).filter(v => v != null);
+    return vals.length ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) : 0;
+  });
+
+  // Importance horizontal bars
+  document.getElementById('adminImpChart').innerHTML = specs.map((s,i) => `
+    <div class="hbar-row">
+      <div class="hbar-lbl">${s}</div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:${aggImp[i]}%;background:var(--accent)">
+        <span class="hbar-val" style="color:white">${aggImp[i]}</span></div></div>
+    </div>`).join('');
+
+  // Efficacy horizontal bars
+  document.getElementById('adminEffChart').innerHTML = specs.map((s,i) => `
+    <div class="hbar-row">
+      <div class="hbar-lbl">${s}</div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:${aggEff[i]}%;background:var(--accent)">
+        <span class="hbar-val" style="color:white">${aggEff[i]}</span></div></div>
+    </div>`).join('');
+
+  // Gap chart (dual bars)
+  document.getElementById('adminGapChart').innerHTML = specs.map((s,i) => {
+    const diff = aggImp[i] - aggEff[i];
+    return `<div class="gap-row">
+      <div class="gap-spec">${s}</div>
+      <div class="gap-bars">
+        <div class="gap-bar-imp" style="width:${aggImp[i]}%"></div>
+        <div class="gap-bar-eff" style="width:${aggEff[i]}%"></div>
+      </div>
+      <div class="gap-num ${diff>0?'pos':'neg'}">${diff>0?'+':''}${diff}</div>
+    </div>`;
+  }).join('');
+
+  // Field distribution
+  const fieldCount = {};
+  sessions.forEach(s => { if(s.field) fieldCount[s.field] = (fieldCount[s.field]||0)+1; });
+  const sortedFields = Object.entries(fieldCount).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('adminFieldChart').innerHTML = sortedFields.map(([f,c]) => `
+    <div class="hbar-row">
+      <div class="hbar-lbl" style="width:90px">${f.split('·')[0]}</div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:${Math.round(c/n*100)}%;background:var(--accent2)">
+        <span class="hbar-val" style="color:white">${c}명</span></div></div>
+      <span style="font-family:var(--mono);font-size:11px;color:var(--text3);width:32px">${Math.round(c/n*100)}%</span>
+    </div>`).join('') || '<div class="empty-state">직군 응답 없음</div>';
+
+  // Stress distribution chart
+  const stressDist = [0,0,0,0,0];
+  sessions.forEach(s => { if(s.stress>=1 && s.stress<=5) stressDist[s.stress-1]++; });
+  if (adminCharts.stress) adminCharts.stress.destroy();
+  adminCharts.stress = new Chart(document.getElementById('adminStressChart'), {
+    type:'bar',
+    data:{
+      labels:['1점','2점','3점','4점','5점'],
+      datasets:[{
+        label:'응답자 수',
+        data: stressDist,
+        backgroundColor: stressDist.map((_,i)=>i>=3?'rgba(255,107,107,0.6)':'rgba(108,142,245,0.45)'),
+        borderRadius:3, borderWidth:0
+      }]
+    },
+    options:{
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw}명`}}},
+      scales:{
+        x:{grid:{display:false},ticks:{color:'#8494b0',font:{size:11}}},
+        y:{ticks:{color:'#8494b0',font:{size:11},stepSize:1},grid:{color:'rgba(255,255,255,0.04)'}}
+      },
+      responsive:true
+    }
+  });
+
+  // Top spec ranking
+  const topSpecCount = {};
+  sessions.forEach(s => { if(s.topSpec) topSpecCount[s.topSpec] = (topSpecCount[s.topSpec]||0)+1; });
+  const sortedSpecs = Object.entries(topSpecCount).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('adminTopSpecChart').innerHTML = sortedSpecs.map(([sp,c],i) => `
+    <div class="hbar-row">
+      <div style="font-family:var(--mono);font-size:11px;color:var(--accent);width:20px;flex-shrink:0">${i+1}</div>
+      <div class="hbar-lbl" style="width:120px;text-align:left">${sp}</div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:${Math.round(c/n*100)}%;background:var(--accent4)">
+        <span class="hbar-val" style="color:white">${c}명</span></div></div>
+      <span style="font-family:var(--mono);font-size:11px;color:var(--text3);width:32px">${Math.round(c/n*100)}%</span>
+    </div>`).join('') || '<div class="empty-state">데이터 없음</div>';
+
+  // Session list (clickable for detail)
+  const list = document.getElementById('sessionList');
+  if (!sessions.length) { list.innerHTML = '<div class="empty-state">수집된 응답 없음</div>'; return; }
+  list.innerHTML = sessions.slice().reverse().map((s,i) => {
+    const num = sessions.length - i;
+    return `<div class="session-row" onclick="showDetail(${s.id})" style="cursor:pointer">
+      <span class="session-id">#${num}</span>
+      <span class="session-field">${s.field||'—'}</span>
+      <span style="font-size:12px;color:var(--text2)">중요도 ${s.impAvg}점 · 실효 ${s.effAvg}점 · 스트레스 ${s.stress}/5</span>
+      <span class="session-time">${s.ts}</span>
+      <span style="font-family:var(--mono);font-size:11px;color:var(--accent)">상세 →</span>
+    </div>`;
+  }).join('');
+}
+
+function showDetail(sessionId) {
+  let sessions = [];
+  try { sessions = JSON.parse(localStorage.getItem(STORAGE)||'[]'); } catch(e) {}
+  const s = sessions.find(x => x.id === sessionId);
+  if (!s) return;
+
+  const idx = sessions.indexOf(s) + 1;
+  document.getElementById('detailTitle').textContent = `세션 #${idx} — ${s.field||'미응답'} · ${s.ts}`;
+
+  document.getElementById('detailKpi').innerHTML = [
+    {val:s.impAvg, unit:'점', lbl:'중요도 평균'},
+    {val:s.effAvg, unit:'점', lbl:'실효성 평균'},
+    {val:s.impAvg-s.effAvg, unit:'pt', lbl:'괴리'},
+    {val:s.stress, unit:'/5', lbl:'스트레스 지수'},
+  ].map(k=>`<div class="kpi"><div class="kpi-val">${k.val}<span class="kpi-unit">${k.unit}</span></div><div class="kpi-lbl">${k.lbl}</div></div>`).join('');
+
+  const allQ = SECTIONS.flatMap(sec => sec.questions.map(q => ({...q, secName: sec.name})));
+  const answers = s.answers || {};
+  document.getElementById('detailBody').innerHTML = allQ.map((q, i) => {
+    const ans = answers[q.id];
+    const display = Array.isArray(ans) ? ans.join(', ') : (ans || '—');
+    return `<tr><td>Q${String(i+1).padStart(2,'0')}</td><td style="color:var(--text3)">${q.secName}</td><td>${q.text.slice(0,45)}${q.text.length>45?'…':''}</td><td>${display}</td></tr>`;
+  }).join('');
+
+  const detail = document.getElementById('sessionDetail');
+  detail.style.display = 'block';
+  detail.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function closeDetail() {
+  document.getElementById('sessionDetail').style.display = 'none';
+}
+
+function clearData() {
+  if (!confirm('모든 응답 데이터를 삭제하시겠습니까?')) return;
+  localStorage.removeItem(STORAGE);
+  closeDetail();
+  loadAdmin();
+}
+
+function aggregateAnalysis() {
+  let sessions = [];
+  try { sessions = JSON.parse(localStorage.getItem(STORAGE)||'[]'); } catch(e) {}
+  if (!sessions.length) {
+    document.getElementById('aggResult').innerHTML = '<div class="agg-box">분석할 응답이 없습니다</div>';
+    return;
+  }
+
+  const n = sessions.length;
+  const avgImp = Math.round(sessions.reduce((s,x)=>s+x.impAvg,0)/n);
+  const avgEff = Math.round(sessions.reduce((s,x)=>s+x.effAvg,0)/n);
+  const avgStr = (sessions.reduce((s,x)=>s+x.stress,0)/n).toFixed(1);
+  const topField = Object.entries(sessions.reduce((acc,s)=>{acc[s.field||'기타']=(acc[s.field||'기타']||0)+1;return acc},{})).sort((a,b)=>b[1]-a[1])[0]?.[0];
+  const topSpec  = Object.entries(sessions.reduce((acc,s)=>{acc[s.topSpec||'—']=(acc[s.topSpec||'—']||0)+1;return acc},{})).sort((a,b)=>b[1]-a[1])[0]?.[0];
+
+  const specs = ['학력·학점','어학 성적','인턴십','자격증','포트폴리오','대외활동','네트워크'];
+  const aggImp = specs.map((sp,si) => {
+    const vals = sessions.map(s=>s.importance?.[si]?.score).filter(v=>v!=null);
+    return vals.length ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) : 0;
+  });
+  const aggEff = specs.map((sp,si) => {
+    const vals = sessions.map(s=>s.efficacy?.[si]?.score).filter(v=>v!=null);
+    return vals.length ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) : 0;
+  });
+  const maxGapSpec = specs[aggImp.map((v,i)=>v-aggEff[i]).indexOf(Math.max(...aggImp.map((v,i)=>v-aggEff[i])))];
+  const highStressN = sessions.filter(s=>s.stress>=4).length;
+
+  const report = `📊 집계 분석 리포트 (총 ${n}건 · ${new Date().toLocaleString()})
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+▸ 평균 중요도 인식   : ${avgImp}점 / 100
+▸ 평균 실효성 인식   : ${avgEff}점 / 100
+▸ 중요도-실효성 괴리 : ${avgImp-avgEff}점 (${avgImp-avgEff>15?'⚠ 높음':'✓ 양호'})
+▸ 평균 스트레스      : ${avgStr}/5 (${Number(avgStr)>=4?'⚠ 주의':'✓ 양호'})
+▸ 고스트레스 응답자  : ${highStressN}명 (${Math.round(highStressN/n*100)}%)
+▸ 최다 희망 직군     : ${topField}
+▸ 최중요 인식 스펙   : ${topSpec}
+▸ 최대 괴리 스펙     : ${maxGapSpec}
+
+💡 핵심 인사이트
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+▸ 응답자들은 스펙 중요도(${avgImp}점)를 높게 인식하나, 실효성(${avgEff}점)은 상대적으로 낮게 평가. ${avgImp-avgEff}점 괴리는 스펙 시스템에 대한 불신을 시사합니다.
+▸ [${maxGapSpec}] 항목은 중요하다고 여기지만 실제 취업 효과는 낮다는 인식이 가장 강합니다.
+▸ 전체 응답자의 ${Math.round(highStressN/n*100)}%가 스트레스 지수 4~5점 — 취업 스펙 준비로 인한 심리적 부담이 심각한 수준입니다.
+▸ '${topSpec}'을 가장 중요시하는 응답자가 다수로, 실무 경험 중심 채용 문화에 대한 기대를 반영합니다.
+
+📋 정책 제언
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+▸ 스펙 중심 서류 전형에서 직무 역량 중심 채용으로 전환 필요
+▸ 취준생 심리 지원 프로그램 확충 검토
+▸ 인턴십·프로젝트 기회 확대로 실효성 높은 스펙 취득 지원`;
+
+  document.getElementById('aggResult').innerHTML = `<div class="agg-box" style="margin-top:12px">${report}</div>`;
+}
+</script>
+</body>
+</html>

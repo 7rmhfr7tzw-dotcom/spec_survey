@@ -1,0 +1,23 @@
+{
+  "name": "spec-survey",
+  "version": "1.0.0",
+  "description": "취업 스펙 인식 설문조사 대시보드",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.22.1"
+  },
+  "keywords": [
+    "survey",
+    "dashboard",
+    "취업",
+    "스펙"
+  ],
+  "license": "MIT"
+}
